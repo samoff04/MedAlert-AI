@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>MedAlert AI</title>
+
+<link
+rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="auth-wrapper">
+
+<div class="glass-card auth-card">
+
+<div class="auth-logo">
+
+<h1>
+💊 MedAlert AI
+</h1>
+
+<p>
+Smart AI Medicine & Health Assistant
+</p>
+
+</div>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+{% for category,message in messages %}
+
+<div class="alert {{ category }}">
+{{ message }}
+</div>
+
+{% endfor %}
+{% endif %}
+{% endwith %}
+
+<form method="POST">
+
+<input
+type="text"
+name="username"
+placeholder="Username"
+required>
+
+<input
+type="password"
+name="password"
+placeholder="Password"
+required>
+
+<div class="auth-buttons">
+
+<button
+name="action"
+value="login">
+
+Login
+
+</button>
+
+<button
+name="action"
+value="register"
+class="secondary-btn">
+
+Register
+
+</button>
+
+</div>
+
+</form>
+
+<div class="auth-footer">
+
+<p>
+AI-powered medication tracking &
+health guidance
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>

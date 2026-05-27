@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>MedAlert AI</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="dashboard">
+
+<div class="sidebar">
+
+<h2>💊 MedAlert AI</h2>
+
+<a href="/dashboard">
+📊 Dashboard
+</a>
+
+<a href="#assistant">
+🤖 AI Assistant
+</a>
+
+<a href="#tracker">
+💊 Tracker
+</a>
+
+<a href="/logout">
+🚪 Logout
+</a>
+
+</div>
+
+<div class="main">
+
+<div class="topbar">
+<h1>AI Health Dashboard</h1>
+<p>Your smart medicine assistant</p>
+</div>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+{% for category,message in messages %}
+<div class="alert {{ category }}">
+{{ message }}
+</div>
+{% endfor %}
+{% endif %}
+{% endwith %}
+
+<div class="stats-grid">
+
+<div class="stat-card">
+<h2>{{ total }}</h2>
+<p>Total Medicines</p>
+</div>
+
+<div class="stat-card">
+<h2>{{ taken }}</h2>
+<p>Taken</p>
+</div>
+
+<div class="stat-card">
+<h2>{{ pending }}</h2>
+<p>Pending</p>
+</div>
+
+<div class="stat-card glow-card">
+<h2>
+{{ ((taken/(total if total else 1))*100)|round|int }}%
+</h2>
+<p>AI Health Score</p>
+</div>
+
+</div>
+
+<div class="glass-card ai-insight-card">
+
+<h2>🧠 AI Health Insight</h2>
+
+<p class="insight-text">
+{{ insight }}
+</p>
+
+</div>
+
+<div class="glass-card">
+
+<h2>Add Medicine</h2>
+
+<form method="POST">
+
+<input
+type="text"
+name="name"
+placeholder="Medicine Name"
+required>
+
+<input
+type="text"
+name="dosage"
+placeholder="Dosage"
+required>
+
+<input
+type="text"
+name="timing"
+placeholder="Morning / Night / Custom"
+required>
+
+<button>
+Add Medicine
+</button>
+
+</form>
+
+</div>
+
+<div
+id="assistant"
+class="glass-card chat-card">
+
+<h2>🤖 AI Health Assistant</h2>
+
+<div class="chat-box">
+
+{% if question %}
+
+<div class="user-bubble">
+{{ question }}
+</div>
+
+{% endif %}
+
+{% if chatbot_reply %}
+
+<div class="ai-bubble">
+{{ chatbot_reply }}
+</div>
+
+{% endif %}
+
+</div>
+
+<form
+action="/assistant"
+method="POST">
+
+<input
+type="text"
+name="question"
+placeholder="Ask MedAlert AI..."
+required>
+
+<button>
+Ask AI
+</button>
+
+</form>
+
+</div>
+
+<div
+id="tracker"
+class="section-title">
+
+<h2>
+Medicine Tracker
+</h2>
+
+</div>
+
+<div class="card-grid">
+
+{% for medicine in medicines %}
+
+<div class="glass-card medicine-card">
+
+<h3>
+{{ medicine.name }}
+</h3>
+
+<p>
+💊 {{ medicine.dosage }}
+</p>
+
+<p>
+⏰ {{ medicine.timing }}
+</p>
+
+<p>
+
+Status:
+
+{% if medicine.status=="Taken" %}
+
+<span class="status taken">
+Taken
+</span>
+
+{% else %}
+
+<span class="status pending">
+Pending
+</span>
+
+{% endif %}
+
+</p>
+
+<div class="action-row">
+
+<a
+href="/take/{{ medicine.id }}"
+class="take-btn">
+Take
+</a>
+
+<a
+href="/delete/{{ medicine.id }}"
+class="delete-btn">
+Delete
+</a>
+
+</div>
+
+</div>
+
+{% else %}
+
+<p>
+No medicines added
+</p>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>
