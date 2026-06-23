@@ -17,6 +17,14 @@ AI-powered medicine tracking and health assistant built using Flask and Gemini A
 
 ---
 
+## Overview
+
+![alt text](images/image.png)
+![alt text](images/image-1.png)
+![alt text](images/image-2.png)
+
+---
+
 ## Tech Stack
 
 Backend:
@@ -50,6 +58,7 @@ MedAlert-AI/
 │   ├── login.html
 │   └── dashboard.html
 │
+├── images/
 └── static/
     └── style.css
 ```
@@ -107,7 +116,10 @@ MedAlert AI helps users:
 - Email/SMS reminders
 - Voice assistant
 - Health history analytics
-- Cloud deployment
 - Multi-user AI memory
 
 ---
+
+## Author
+
+Samarth Varshney
